@@ -1,0 +1,115 @@
+/* Pool 2 — HUD and menus. Everything is sized in vmin so it scales from a phone to a
+   desktop, and padded for the iPad's safe areas. */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  overflow: hidden; overscroll-behavior: none;
+  background: #0a1826; color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+#stage {
+  position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh;
+  overflow: hidden; touch-action: none;
+  --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px); --sar: env(safe-area-inset-right, 0px);
+}
+#view { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.hidden { display: none !important; }
+
+/* ---- HUD ---- */
+#hud {
+  position: absolute; left: calc(1.4vmin + var(--sal)); top: calc(1.4vmin + var(--sat));
+  display: flex; gap: 1vmin; pointer-events: none;
+}
+.stat {
+  background: rgba(8, 22, 40, 0.55); border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 1.6vmin; padding: 0.9vmin 1.8vmin; min-width: 11vmin;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.stat .lbl { display: block; font-size: 1.5vmin; letter-spacing: 0.18em; opacity: 0.7; font-weight: 600; }
+.stat .val { display: block; font-size: 3.3vmin; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.15; }
+#btnMenu {
+  position: absolute; right: calc(1.4vmin + var(--sar)); top: calc(1.4vmin + var(--sat));
+  width: 7vmin; height: 7vmin; min-width: 44px; min-height: 44px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(8, 22, 40, 0.55);
+  color: #fff; font-size: 2.4vmin; font-weight: 800; letter-spacing: 0.08em;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+#toast {
+  position: absolute; left: 50%; top: calc(11vmin + var(--sat)); transform: translate(-50%, -1vmin);
+  background: rgba(8, 22, 40, 0.72); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 2vmin;
+  padding: 1.2vmin 2.6vmin; font-size: 2.6vmin; font-weight: 600; white-space: nowrap; max-width: 92vw;
+  overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: opacity 0.25s, transform 0.25s; pointer-events: none;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+#hint {
+  position: absolute; left: 50%; bottom: calc(3vmin + var(--sab)); transform: translateX(-50%);
+  font-size: 2vmin; opacity: 0.75; pointer-events: none; text-align: center; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* ---- touch controls ---- */
+#stick {
+  position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity 0.15s;
+}
+#stick.on { opacity: 1; }
+#stick::before {
+  content: ""; position: absolute; left: -11vmin; top: -11vmin; width: 22vmin; height: 22vmin; min-width: 124px; min-height: 124px;
+  border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.07);
+}
+#knob {
+  position: absolute; left: -5.5vmin; top: -5.5vmin; width: 11vmin; height: 11vmin; min-width: 62px; min-height: 62px;
+  border-radius: 50%; background: rgba(255, 255, 255, 0.4); border: 2px solid rgba(255, 255, 255, 0.7);
+}
+#pad {
+  position: absolute; right: calc(3vmin + var(--sar)); bottom: calc(3vmin + var(--sab));
+  width: 34vmin; height: 30vmin; pointer-events: none;
+}
+.round {
+  position: absolute; pointer-events: auto; touch-action: none;
+  border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.55); color: #fff;
+  background: rgba(20, 90, 190, 0.42); font-weight: 800; letter-spacing: 0.06em; font-size: 2.3vmin;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: transform 0.08s, background 0.08s;
+}
+.round.down { transform: scale(0.92); background: rgba(60, 150, 255, 0.75); }
+.round.big { right: 0; bottom: 0; width: 17vmin; height: 17vmin; min-width: 96px; min-height: 96px; font-size: 3vmin; background: rgba(20, 120, 220, 0.5); }
+.round.small { right: 17vmin; bottom: 0; width: 12vmin; height: 12vmin; min-width: 68px; min-height: 68px; font-size: 2vmin; background: rgba(240, 150, 30, 0.42); }
+#btnDive { right: 2vmin; bottom: 19vmin; width: 14vmin; height: 14vmin; min-width: 80px; min-height: 80px; }
+
+/* ---- overlays ---- */
+.overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(6, 20, 38, 0.35), rgba(6, 20, 38, 0.72));
+  padding: calc(2vmin + var(--sat)) calc(2vmin + var(--sar)) calc(2vmin + var(--sab)) calc(2vmin + var(--sal));
+}
+#loading { background: #0a1826; }
+.card {
+  width: min(92vw, 560px); max-height: 100%; overflow: auto; text-align: center;
+  background: rgba(10, 28, 50, 0.78); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 22px;
+  padding: 26px 26px 22px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.card h1 { margin: 0; font-size: clamp(34px, 9vmin, 64px); letter-spacing: 0.12em; font-weight: 800; }
+.card h2 { margin: 0 0 14px; font-size: clamp(22px, 5vmin, 32px); letter-spacing: 0.08em; }
+.card .sub { margin: 4px 0 14px; font-size: clamp(13px, 2.6vmin, 17px); letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.75; }
+.card .how { margin: 0 0 16px; font-size: clamp(14px, 2.8vmin, 17px); line-height: 1.45; opacity: 0.9; }
+.card .keys { margin: 14px 0 0; font-size: clamp(11px, 2.1vmin, 13px); line-height: 1.6; opacity: 0.6; }
+.q { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 0 16px; }
+.q button, .row button {
+  flex: 1 1 auto; min-width: 74px; min-height: 44px; padding: 8px 12px; border-radius: 12px; font-size: 15px; font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.08); color: #fff;
+}
+.q button.on { background: #1f7ae0; border-color: #7fb8ff; }
+.row { display: flex; gap: 8px; margin: 0 0 16px; }
+.primary {
+  width: 100%; min-height: 54px; border: 0; border-radius: 16px; font-size: 20px; font-weight: 800; letter-spacing: 0.06em;
+  color: #fff; background: linear-gradient(180deg, #35a0ff, #1668d8); box-shadow: 0 6px 20px rgba(20, 110, 230, 0.45);
+}
+.primary:active { transform: scale(0.98); }
+#fps {
+  position: absolute; left: calc(1vmin + var(--sal)); bottom: calc(1vmin + var(--sab)); font: 12px/1.3 ui-monospace, Menlo, monospace;
+  background: rgba(0, 0, 0, 0.5); padding: 4px 8px; border-radius: 6px; pointer-events: none; white-space: pre;
+}
+button { font-family: inherit; cursor: pointer; }

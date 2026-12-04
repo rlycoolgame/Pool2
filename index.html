@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pool 2 — Aquatics Centre</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pool 2">
+<meta name="theme-color" content="#0a1826">
+<meta name="description" content="Pool 2: a realistic swimming pool game with ray-traced style water, diving boards and a diving tower. Runs on iPad.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%A6%86%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="view"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="stat"><span class="lbl">DUCKS</span><span id="hudDucks" class="val">0 / 24</span></div>
+    <div class="stat"><span class="lbl">SCORE</span><span id="hudScore" class="val">0</span></div>
+    <div class="stat"><span class="lbl">TIME</span><span id="hudTime" class="val">0:00</span></div>
+  </div>
+  <button id="btnMenu" class="hidden" aria-label="Pause">II</button>
+  <div id="toast"></div>
+
+  <div id="stick"><div id="knob"></div></div>
+  <div id="pad" class="hidden">
+    <button id="btnFlip" class="round small">FLIP</button>
+    <button id="btnDive" class="round">DIVE</button>
+    <button id="btnJump" class="round big">JUMP</button>
+  </div>
+  <div id="hint" class="hidden"></div>
+
+  <div id="menu" class="overlay hidden">
+    <div class="card">
+      <h1>POOL 2</h1>
+      <p class="sub">Aquatics Centre</p>
+      <p class="how">Collect all 24 rubber ducks. Walk the deck, swim the lanes, and dive from the springboards and the tower for bonus points.</p>
+      <div class="q" data-quality>
+        <button data-q="auto">Auto</button><button data-q="low">Low</button><button data-q="medium">Medium</button><button data-q="high">High</button><button data-q="ultra">Ultra</button>
+      </div>
+      <button id="btnStart" class="primary">Dive in</button>
+      <p class="keys"><b>iPad</b> left thumb moves · right thumb looks<br><b>Desktop</b> WASD + mouse drag · Space jump · F dive · Shift flip</p>
+    </div>
+  </div>
+
+  <div id="pause" class="overlay hidden">
+    <div class="card">
+      <h2>Paused</h2>
+      <div class="q" data-quality>
+        <button data-q="auto">Auto</button><button data-q="low">Low</button><button data-q="medium">Medium</button><button data-q="high">High</button><button data-q="ultra">Ultra</button>
+      </div>
+      <div class="row">
+        <button id="btnSound">Sound: on</button>
+        <button id="btnRestart">Restart round</button>
+      </div>
+      <button id="btnResume" class="primary">Resume</button>
+    </div>
+  </div>
+
+  <div id="loading" class="overlay">
+    <div class="card">
+      <h1>POOL 2</h1>
+      <p id="loadText" class="sub">Filling the pool…</p>
+    </div>
+  </div>
+  <div id="fps" class="hidden"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

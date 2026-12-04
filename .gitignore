@@ -1,0 +1,9 @@
+# The game is a static site with no build step, so there is nothing to ignore by default.
+# These entries only matter if a tool (node, an editor, an OS) drops files in the checkout.
+node_modules/
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
